@@ -19,7 +19,8 @@ jobs:
       - name: Install dependencies
         run: pip install yfinance pandas
       - name: Run Script
-        run: python update_data.py
+        run: python3 update_data.py
+        working-directory: ${{ github.workspace }}
       - name: Commit files
         run: |
           git config --local user.email "action@github.com"
