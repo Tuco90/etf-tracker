@@ -1,0 +1,29 @@
+name: Aggiorna Dati ETF
+
+on:
+  schedule:
+    - cron: '0 0 1 1 *' # Esegue una volta all'anno (o manualmente)
+  workflow_dispatch: # Permette il tasto "Run workflow" manuale
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install dependencies
+        run: pip install yfinance pandas
+      - name: Run Script
+        run: python update_data.py
+      - name: Commit files
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add dati_2024.csv
+          git commit -m "Aggiornamento dati 2024" || exit 0
+          git push
